@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Akrab XL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center p-6">  <div class="w-full max-w-2xl bg-white/10 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl p-8">
+    <h1 class="text-4xl font-bold text-center mb-2">Kalkulator Akrab XL</h1>
+    <p class="text-center text-gray-400 mb-8">Minimalis • Elegan • Modern</p><div class="grid gap-4">
+  <input id="modal" type="number" placeholder="Modal Paket" value="260000"
+    class="bg-white/5 border border-white/10 rounded-2xl p-4 outline-none" />
+
+  <input id="kuotaBagi" type="number" placeholder="Kuota Dibagi" value="160"
+    class="bg-white/5 border border-white/10 rounded-2xl p-4 outline-none" />
+
+  <input id="anggota" type="number" placeholder="Jumlah Anggota" value="4"
+    class="bg-white/5 border border-white/10 rounded-2xl p-4 outline-none" />
+
+  <input id="kuotaBawaan" type="number" placeholder="Kuota Bawaan" value="83"
+    class="bg-white/5 border border-white/10 rounded-2xl p-4 outline-none" />
+
+  <input id="targetProfit" type="number" placeholder="Target Profit" value="150000"
+    class="bg-white/5 border border-white/10 rounded-2xl p-4 outline-none" />
+
+  <input id="hari" type="number" placeholder="Jumlah Hari" value="30"
+    class="bg-white/5 border border-white/10 rounded-2xl p-4 outline-none" />
+
+  <button onclick="hitung()"
+    class="bg-white text-black font-semibold py-4 rounded-2xl hover:scale-[1.02] transition-all duration-300">
+    Hitung Sekarang
+  </button>
+</div>
+
+<div id="hasil" class="mt-6 grid gap-4"></div>
+
+  </div>  <script>
+    function rupiah(angka) {
+      return 'Rp ' + angka.toLocaleString('id-ID');
+    }
+
+    function hitung() {
+      const modal = parseFloat(document.getElementById('modal').value) || 0;
+      const kuotaBagi = parseFloat(document.getElementById('kuotaBagi').value) || 0;
+      const anggota = parseFloat(document.getElementById('anggota').value) || 0;
+      const kuotaBawaan = parseFloat(document.getElementById('kuotaBawaan').value) || 0;
+      const targetProfit = parseFloat(document.getElementById('targetProfit').value) || 0;
+      const hari = parseFloat(document.getElementById('hari').value) || 30;
+
+      const kuotaPerAnggota = kuotaBagi / anggota;
+      const totalKuota = kuotaPerAnggota + kuotaBawaan;
+      const totalOmzet = modal + targetProfit;
+      const hargaPerSlot = totalOmzet / anggota;
+      const modalPerSlot = modal / anggota;
+      const profitPerSlot = hargaPerSlot - modalPerSlot;
+      const modalPerGB = modal / kuotaBagi;
+      const hargaPerGB = hargaPerSlot / kuotaPerAnggota;
+      const profitPerGB = hargaPerGB - modalPerGB;
+      const hargaPerHari = hargaPerSlot / hari;
+      const omzetPerHari = totalOmzet / hari;
+      const profitPerHari = targetProfit / hari;
+
+      document.getElementById('hasil').innerHTML = `
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Kuota per Anggota</p>
+          <h2 class="text-2xl font-bold">${kuotaPerAnggota.toFixed(0)} GB</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Total Kuota per Anggota</p>
+          <h2 class="text-2xl font-bold">${totalKuota.toFixed(0)} GB</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Harga Jual per Slot</p>
+          <h2 class="text-2xl font-bold">${rupiah(hargaPerSlot)}</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Profit per Slot</p>
+          <h2 class="text-2xl font-bold">${rupiah(profitPerSlot)}</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Modal per 1GB</p>
+          <h2 class="text-2xl font-bold">${rupiah(modalPerGB)}</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Harga Jual per 1GB</p>
+          <h2 class="text-2xl font-bold">${rupiah(hargaPerGB)}</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Profit per 1GB</p>
+          <h2 class="text-2xl font-bold">${rupiah(profitPerGB)}</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Harga per Hari</p>
+          <h2 class="text-2xl font-bold">${rupiah(hargaPerHari)}</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Omzet per Hari</p>
+          <h2 class="text-2xl font-bold">${rupiah(omzetPerHari)}</h2>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-gray-400 text-sm">Profit per Hari</p>
+          <h2 class="text-2xl font-bold">${rupiah(profitPerHari)}</h2>
+        </div>
+      `;
+    }
+
+    hitung();
+  </script></body>
+</html>
